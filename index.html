@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Hug | MrTechnician</title>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <style>
+        :root {
+            --soft-pink: #fce4ec;
+            --deep-rose: #f06292;
+            --teddy-brown: #8d6e63;
+        }
+
+        body {
+            margin: 0;
+            background: var(--soft-pink);
+            font-family: 'Quicksand', sans-serif;
+            color: #444;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Floating Animation for Hearts */
+        .heart {
+            position: absolute;
+            color: var(--deep-rose);
+            animation: floatUp 4s infinite linear;
+            z-index: 1;
+        }
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) scale(0); opacity: 1; }
+            100% { transform: translateY(-10vh) scale(1.5); opacity: 0; }
+        }
+
+        /* Page Container */
+        .page {
+            display: none;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            width: 85%;
+            max-width: 400px;
+            padding: 30px;
+            border-radius: 40px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            text-align: center;
+            z-index: 10;
+            border: 2px solid white;
+            animation: zoomIn 0.5s ease;
+        }
+        .active { display: block; }
+
+        @keyframes zoomIn {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        h1 { font-family: 'Pacifico', cursive; color: var(--deep-rose); font-size: 2.2rem; }
+        
+        /* Photo Framing */
+        .photo-box {
+            width: 180px;
+            height: 180px;
+            margin: 20px auto;
+            border-radius: 30px;
+            overflow: hidden;
+            border: 5px solid white;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        .photo-box img { width: 100%; height: 100%; object-fit: cover; }
+
+        #typewriter {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin: 15px 0;
+            font-style: italic;
+            min-height: 80px;
+        }
+
+        .btn {
+            background: var(--deep-rose);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 10px 20px rgba(240, 98, 146, 0.3);
+        }
+        .btn:hover { transform: translateY(-3px); box-shadow: 0 15px 25px rgba(240, 98, 146, 0.5); }
+
+        .brand { font-size: 0.7rem; color: #aaa; margin-top: 20px; text-transform: uppercase; letter-spacing: 1px; }
+        .brand span { color: var(--deep-rose); font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <div id="page1" class="page active">
+        <h1>Hey Sweetheart!</h1>
+        <p>Someone told me you're missing a hug today... want one?</p>
+        <button class="btn" onclick="showPage(2)">Send Me a Teddy! 🧸</button>
+        <div class="brand">Service by <span>MrTechnician</span></div>
+    </div>
+
+    <div id="page2" class="page">
+        <h1>Your Teddy is Here!</h1>
+        <div class="photo-box">
+            <img src="118068372.jpg" alt="Teddy Bear">
+        </div>
+        <p>This teddy represents my hugs for you. Keep him safe!</p>
+        <button class="btn" onclick="showPage(3)">Read the Note 💌</button>
+    </div>
+
+    <div id="page3" class="page">
+        <h1>From My Heart</h1>
+        <div id="typewriter"></div>
+        <button class="btn" id="nextBtn" style="display:none;" onclick="showPage(4)">Last Surprise ✨</button>
+    </div>
+
+    <div id="page4" class="page">
+        <h1>Forever Yours</h1>
+        <div class="photo-box">
+            <img src="226456-teddy-day.jpg" alt="Our Photo">
+        </div>
+        <p>May our lives be as warm and soft as a teddy bear's hug. Happy Teddy Day!</p>
+        <button class="btn" onclick="confettiBurst()">Sending Love! ❤️</button>
+        <div class="brand">Crafted by <span>MrTechnician</span></div>
+    </div>
+
+    <script>
+        const message = "My love, I promise to be your teddy bear forever—the one you can lean on, the one who listens, and the one who always keeps you warm. You are my most precious gift. Happy Teddy Day! ❤️";
+        let i = 0;
+
+        function showPage(num) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById('page' + num).classList.add('active');
+            if (num === 3) startType();
+            if (num === 4) confettiBurst();
+        }
+
+        function startType() {
+            if (i < message.length) {
+                document.getElementById("typewriter").innerHTML += message.charAt(i);
+                i++;
+                setTimeout(startType, 50);
+            } else {
+                document.getElementById('nextBtn').style.display = 'inline-block';
+            }
+        }
+
+        function confettiBurst() {
+            confetti({
+                particleCount: 150,
+                spread: 70,
+                origin: { y: 0.6 },
+                colors: ['#f06292', '#ffffff', '#8d6e63']
+            });
+        }
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 2 + 3) + 's';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 4000);
+        }
+        setInterval(createHeart, 500);
+    </script>
+</body>
+</html>
